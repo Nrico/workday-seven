@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff5a1f">
+<title>Workday Seven: a seven-minute workout for your office</title>
+<meta name="description" content="Shut the office door, press start and copy the coach on screen. Seven minutes, no equipment, no gym. All you need is a wall, a desk and a bit of floor.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@1,900&family=Sofia+Sans:wght@400;600;800&display=swap">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+
+<section class="stage" id="stage" data-view="home" aria-label="Workout">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <p class="logo">Workday Seven</p>
+    <nav><a href="#moves">The moves</a><a href="#week">Your week</a><a href="#settings">Settings</a></nav>
+  </header>
+
+  <div class="home" id="home">
+    <h1 id="headline">Shut
+the door.
+Back in 7.</h1>
+    <p class="lead" id="lead">A seven-minute workout you do in your own office. Press start and copy the coach on screen. No gym, no equipment, no changing clothes.</p>
+    <ol class="days" id="days" aria-label="This week" hidden></ol>
+    <div class="go">
+      <button class="big" id="start">Start the workout</button>
+      <button class="quiet" id="second">Try one minute first</button>
+    </div>
+    <p class="hint" id="hint">You pick how hard it is next.</p>
+  </div>
+
+  <p class="nowshowing" id="nowshowing" aria-hidden="true"></p>
+
+  <div class="player" id="player" hidden>
+    <div class="lanes" id="lanes" aria-hidden="true"></div>
+    <div class="call">
+      <p class="phase" id="phase">Get ready</p>
+      <p class="clock" id="clock" role="timer" aria-label="Time remaining">5</p>
+      <h2 class="move" id="exercise"></h2>
+      <p class="cue" id="cue"></p>
+    </div>
+    <div class="controls">
+      <button class="big" id="pause">Pause</button>
+      <button id="swap">Easier version</button>
+      <button id="soundBtn">Sound: voice</button>
+      <button id="finish">Stop</button>
+      <p id="next" class="next"></p>
+    </div>
+  </div>
+  <p class="sr" id="feedback" role="status" aria-live="polite"></p>
+</section>
+
+<section class="how" aria-labelledby="howTitle">
+  <h2 id="howTitle">How it goes</h2>
+  <ol>
+    <li><canvas data-scene="door" aria-hidden="true"></canvas><h3>Shut the door</h3><p>Move your chair aside and hang up the sign. You need about as much floor as you’d take up lying down. <button class="link" id="printSign">Print the door sign</button></p></li>
+    <li><canvas data-scene="move" aria-hidden="true"></canvas><h3>Copy the coach</h3><p>Move while the screen is orange, rest while it’s grey. You can follow it from across the room, and a voice calls out each move.</p></li>
+    <li><canvas data-scene="sit" aria-hidden="true"></canvas><h3>Back to work</h3><p>After seven minutes you’re done. The page remembers your pace, so next time it’s one press to start.</p></li>
+  </ol>
+</section>
+
+<section class="moves" id="moves" aria-labelledby="movesTitle">
+  <div class="moveshead">
+    <div><h2 id="movesTitle">Your office is the gym</h2><p id="movesIntro">A wall, a heavy desk and the floor. That’s everything these moves use.</p></div>
+    <fieldset class="pace" id="pace"><legend class="sr">Pace</legend></fieldset>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <p class="paceNote" id="paceNote"></p>
+</section>
+
+<section class="week" id="week" aria-labelledby="weekTitle">
+  <div>
+    <h2 id="weekTitle">Your week</h2>
+    <ol class="days" id="days2" aria-label="Days you moved this week"></ol>
+    <p id="totals"></p>
+    <details><summary>Past workouts</summary><ul class="history" id="history"></ul></details>
+  </div>
+  <div class="remind">
+    <h2>Make it a habit</h2>
+    <p>Put seven minutes in your calendar, every weekday. It opens in the calendar app you already use, and the reminder links back here.</p>
+    <p class="row"><label for="remindAt">At</label> <input type="time" id="remindAt" value="15:00"> <button id="remind">Add to my calendar</button></p>
+    <p id="remindNote" class="small" role="status"></p>
+  </div>
+</section>
+
+<section class="settings" id="settings" aria-labelledby="setTitle">
+  <h2 id="setTitle">Settings and notes</h2>
+  <details id="soundBox"><summary>Sound and voice</summary>
+    <div class="fields">
+      <p><label for="sound">Sound</label><select id="sound"><option value="coach">Voice, with instructions for each move</option><option value="voice">Voice, names of the moves only</option><option value="beeps">Beeps only</option><option value="silent">Silent</option></select></p>
+      <p><label for="voiceSelect">Voice</label><select id="voiceSelect"></select></p>
+      <p><label for="rate">Speaking speed <output id="rateValue"></output></label><input id="rate" type="range" min="0.8" max="1.3" step="0.05"></p>
+      <p><button id="previewVoice">Hear the voice</button></p>
+      <p class="small" id="voiceNote"></p>
+    </div>
+  </details>
+  <details><summary>Longer moves</summary>
+    <p><label class="check"><input type="checkbox" id="longer"> Move for 30 seconds instead of 25. The whole workout then takes 8 minutes. This applies to On your feet and Full.</label></p>
+  </details>
+  <details><summary>Move your history to another computer</summary>
+    <p>Your history stays in this browser. There’s no account, and none of it is sent anywhere. Save it to a file to keep a copy or open it somewhere else.</p>
+    <p class="row"><button id="saveJson">Save my history</button> <button id="loadJson">Open a saved history</button> <button id="linkJson" hidden>Keep a file up to date</button></p>
+    <input id="jsonInput" type="file" accept=".json,application/json" hidden>
+    <p id="fileStatus" class="small" role="status"></p>
+  </details>
+  <details open><summary>Before you start</summary>
+    <p>Go at your own pace. Stop if something hurts or you feel dizzy. If you have high blood pressure, heart disease, an injury or are pregnant, ask a professional which moves suit you.</p>
+    <p>Lean only on a heavy desk that doesn’t slide or roll. If yours moves, use the wall. Never use an office chair with wheels.</p>
+  </details>
+  <details><summary>Where the workout comes from</summary>
+    <p>The full version follows the seven-minute circuit that Brett Klika and Chris Jordan published in 2013. The original uses a chair for two moves. Office chairs roll, so skater steps and desk pushups replace them here. The timing is 25 seconds of movement and 10 of rest, which makes exactly seven minutes. <a href="https://www.amssm.org/coachs-corner:-the-7minute-workout-va-29.html" rel="noopener">Read about the original circuit</a></p>
+  </details>
+  <p id="storageWarning" class="small" hidden>This browser won’t let the page save anything, so your history will be gone when you close it.</p>
+</section>
+</main>
+
+<dialog id="paceDialog" aria-labelledby="paceTitle">
+  <h2 id="paceTitle">Pick your pace</h2>
+  <p>All of them happen in your office. In Full, you can swap any move for an easier one as you go.</p>
+  <div class="choices" id="choices"></div>
+  <p class="row"><label for="soundQuick">Sound</label> <select id="soundQuick"><option value="coach">Voice, with instructions</option><option value="voice">Voice, names only</option><option value="beeps">Beeps only</option><option value="silent">Silent</option></select> <button id="paceCancel">Not now</button></p>
+</dialog>
+<dialog id="endDialog" aria-labelledby="endTitle">
+  <h2 id="endTitle">Stop here?</h2>
+  <p id="endText"></p>
+  <p class="row"><button class="big" id="endKeep">Keep going</button> <button id="endStop">Stop and save</button></p>
+</dialog>
+
+<div class="sign" aria-hidden="true"><p>Back in</p><b>7</b><p>minutes</p></div>
+<script>/*FIGURE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
